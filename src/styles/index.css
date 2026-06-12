@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-surface: #f6f5f2;
+  --color-surface-raised: #ffffff;
+  --color-surface-inset: #eeede8;
+  --color-surface-dark: #0c0c0b;
+  --color-surface-raised-dark: #161615;
+  --color-surface-inset-dark: #1f1f1d;
+
+  --color-ink: #1a1a18;
+  --color-ink-muted: #5c5c58;
+  --color-ink-faint: #8a8a84;
+  --color-ink-dark: #e8e8e4;
+  --color-ink-muted-dark: #a1a19a;
+  --color-ink-faint-dark: #6b6b64;
+
+  --color-line: #d8d6cf;
+  --color-line-dark: #2a2a27;
+
+  --color-sidebar: #141413;
+  --color-sidebar-line: #262624;
+  --color-sidebar-muted: #7a7a74;
+  --color-sidebar-active: #e8e8e4;
+
+  --color-accent: #0c6e62;
+  --color-accent-muted: #0c6e6220;
+  --color-accent-dark: #2dd4bf;
+
+  --color-success: #166534;
+  --color-success-muted: #16653418;
+  --color-danger: #991b1b;
+  --color-danger-muted: #991b1b18;
+  --color-warning: #92400e;
+  --color-warning-muted: #92400e18;
+  --color-info: #1e4a7a;
+  --color-info-muted: #1e4a7a18;
+}
+
+:root {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-surface text-ink dark:bg-surface-dark dark:text-ink-dark;
+  margin: 0;
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface-raised dark:bg-surface-raised-dark border border-line dark:border-line-dark;
+  }
+
+  .panel-header {
+    @apply px-5 py-3.5 border-b border-line dark:border-line-dark flex items-center justify-between;
+  }
+
+  .label-caps {
+    @apply text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint dark:text-ink-faint-dark;
+  }
+
+  .btn-primary {
+    @apply px-3.5 py-2 text-sm font-medium bg-ink text-surface-raised dark:bg-ink-dark dark:text-surface-dark
+      hover:opacity-90 transition-opacity disabled:opacity-40;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-1.5 text-sm border border-line dark:border-line-dark text-ink-muted dark:text-ink-muted-dark
+      hover:bg-surface-inset dark:hover:bg-surface-inset-dark transition-colors disabled:opacity-40;
+  }
+
+  .input-field {
+    @apply px-3 py-2 text-sm bg-surface-raised dark:bg-surface-inset-dark border border-line dark:border-line-dark
+      text-ink dark:text-ink-dark placeholder:text-ink-faint dark:placeholder:text-ink-faint-dark
+      focus:outline-none focus:ring-1 focus:ring-accent dark:focus:ring-accent-dark;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
